@@ -1,163 +1,97 @@
-
-
 # Smart Road Risk System
 
-실시간 센서 데이터와 공공데이터를 활용한 도로 위험도 분석 IoT 시스템
-
 ---
+# 프로젝트 소개
 
-# 프로젝트 구조
+AI 기반 스마트 버스 환경 위험도 예측 및 관제 시스템
 
-```txt
-150_project/
-│
-├── firmware/
-├── backend/
-├── frontend/
-└── docs/
-```
+STM32 센서 데이터와 공공데이터를 활용하여 차량 환경의 위험도를 예측하고 실시간으로 모니터링하는 시스템
 
 ---
 
 # 개발 환경
 
-* STM32CubeIDE
-* Node.js
 * Python
+* Flask
+* pandas
+* numpy
+* scikit-learn
 * SQLite
-* MQTT
+* JavaScript
+* socket.io
+* axios
+* HTML5
+* CSS3
+* STM32
+* ESP32
+* Git
+* Github
 
 ---
 
-# 프로젝트 Clone
+# 담당 역할
 
-```bash
-git clone 저장소주소
-cd team405
-```
+DATA / AI 파트 담당
+
+* 공공데이터 수집 및 전처리
+* AI 학습 데이터셋 구축
+* preprocess.py 개발
+* train_model.py 개발
+* Flask ML 서버 구현
+* DFD, ERD, 시스템 구성도 작성
+---
+
+# 시스템 구성
+
+STM32 → ESP32 → MQTT → Node.js → Flask AI → Dashboard
 
 ---
 
-# Git 사용자 설정
-
-각자 자신의 GitHub 계정으로 설정
-
-```bash
-git config user.name "본인이름"
-git config user.email "본인이메일"
-```
-
-확인:
-
-```bash
-git config --list
-```
+# 주요 기능
+실시간 센서 데이터 수집
+위험도 예측
+경고 알림
+대시보드 시각화
 
 ---
 
-# Node.js 서버 실행 환경 설정
+# 트러블슈팅
+## 1. 데이터셋 클래스 불균형 문제
+SAFE 데이터 비율이 지나치게 높아 모델이 특정 클래스만 예측하는 현상 발생
 
-realtime_server 이동
+→ 데이터 재가공 및 가중치 조정
 
-```bash
-cd backend/realtime_server
-```
+## 2. 센서 데이터와 AI 입력 포맷 불일치
+STM32 데이터 형식과 ML 서버 입력 형식이 달라 예측 오류 발생
 
-패키지 설치
+→ 전처리 로직 추가
 
-```bash
-npm install
-```
+## 3. 모델 설정
+처음에 DecisionTree로 했다가 'korea_fatality_weight'가 68% 나 되는 과적합이 발생
 
-서버 실행
+→ 여러 분류 모델을 비교 평가한 결과 RandomForest가 변수 중요도가 특정 피처에 과도하게 집중되지 않고 안정적인 성능을 보여 최종 모델로 선정.
 
-```bash
-node src/app.js
-```
+## 4. DB 컬럼 추가
+공공데이터 기반 Weather 정보만으로는 실시간 환경 반영에 한계가 있었음
 
----
+→ 기상청 API를 연동하여 실시간 날씨 정보를 수집
 
-# Python ML 서버 환경 설정
-
-ml_server 이동
-
-```bash
-cd backend/ml_server
-```
-
-가상환경 생성
-
-Windows:
-
-```bash
-python -m venv team_env
-```
-
-가상환경 활성화
-
-PowerShell:
-
-```powershell
-team_env\Scripts\Activate.ps1
-```
-
-패키지 설치
-
-```bash
-pip install -r requirements.txt
-```
-
-Flask 서버 실행
-
-```bash
-python app.py
-```
+→ DB 스키마 및 Dashboard 연동 구조 수정
 
 ---
 
-# STM32 프로젝트 열기
-
-STM32CubeIDE 실행
-
-* File
-* Import
-* Existing Projects into Workspace
-
-프로젝트 경로:
-
-```txt
-firmware/stm32
-```
+# 프로젝트 산출물
+- DFD
+- ERD
+- 시스템 구성도
+- 시퀀스 다이어그램
+- 컴포넌트 다이어그램
 
 ---
 
-# Git 협업 규칙
+# 프로젝트 결과
 
-* main 브랜치 직접 push 금지
-* feature 브랜치 생성 후 작업
-* Pull Request 생성 후 merge
-
-브랜치 예시:
-
-```txt
-feature/stm32
-feature/server
-feature/ml
-feature/dashboard
-```
-
----
-
-# .gitignore 대상
-
-다음 파일은 GitHub에 업로드하지 않음
-
-```txt
-node_modules/
-team_env/
-Debug/
-.vscode/
-.metadata/
-... 
-ignore 파일보면 훨씬 많음
-```
+- STM32 센서 데이터와 공공데이터를 활용한 위험도 예측 시스템 구현
+- Flask 기반 AI 예측 서버 구축
+- 실시간 Dashboard 모니터링 환경 구축
+- RandomForest 기반 위험도 분류 모델 적용
