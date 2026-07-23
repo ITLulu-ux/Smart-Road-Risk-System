@@ -9,7 +9,7 @@ STM32 센서 데이터와 공공데이터를 활용하여 차량 환경의 위�
 
 ---
 
-# 개발 환경
+# 개발 환경 및 사용기술
 
 * Python
 * Flask
@@ -22,23 +22,23 @@ STM32 센서 데이터와 공공데이터를 활용하여 차량 환경의 위�
 * axios
 * HTML5
 * CSS3
-* STM32
-* ESP32
 * Git
 * Github
-
+## 연동 환경: STM32, ESP32
 ---
 
 # 담당 역할
 
 DATA / AI 파트 담당
 
-* 공공데이터 수집 및 전처리
-* AI 학습 데이터셋 구축
-* preprocess.py 개발
-* train_model.py 개발
-* Flask ML 서버 구현
-* DFD, ERD, 시스템 구성도 작성
+* 공공데이터 수집·전처리 및 ML 학습 데이터셋 구축
+* 데이터 전처리 및 학습 파이프라인(preprocess.py, train_model.py) 구현
+* Decision Tree, Random Forest, XGBoost 등 분류 모델 비교·평가 및 최종 모델 선정
+* Accuracy, F1-score 및 Feature Importance를 matplotlib으로 시각화하여 모델별 성능과 피처 의존도 분석
+* Random Forest 기반 위험도 분류 모델 생성 및 .pkl 모델 파일 관리
+* Flask 기반 ML 추론 서버 구현 및 실시간 시스템 연동
+* 기상청 API 기반 실시간 날씨 데이터 연동에 따른 DB 구조 수정
+* DFD, ERD, 시스템 구성도 등 설계 산출물 작성
 ---
 
 # 시스템 구성
